@@ -2,19 +2,48 @@
 
 The Simulator Client will provide an API for the server to push commands to.  It will mirror the [Vechicle Commands API](http://docs.timdorr.apiary.io/#reference/vehicle-commands) provided for the Tesla.
 
-Connection will be initiated from the client to the server with the Simulator "logging in" to the server.  The client will provide an email address, or similar login matching the login required by the API provided on the server.  The server will return a vehicle ID which will be used in further messages from the server.  This will enable the client to facilitate simulating multiple vehicles should we need it.
-
 # Transport
 
 Via Websockets - http://www.html5rocks.com/en/tutorials/websockets/basics/
 
 # Protocol
 
+Communication will be done using JSON
+
+##Initialisation
+
+Connection will be initiated from the client to the server with the Simulator "logging in" to the server for each vehicle it is simulating.
+
+The client will connect to the server using a normal AJAX request, sending an email address provided for simulation.  This will match the email used in the "credentials to access the Tesla API.  We can extend this to require a password should it be necessary.
+
+The server will manage vehicle id's for sessions on the simulator.
+
+This vehicle ID will be sent by the server in future commands, enabling the client to simulate multiple vehicles.
+
+### Request
+```
+{
+    "command": "login",
+    "params: {
+        "email_address": "testing@test.com"
+    }
+}
+```
+    "login"
+### Response (200 for okay)
+{
+   "vehicle_id": "abc1234"
+}
+
+##Responding to Commands
+
 Each command from Server to Client will be sent as a JSON object, containing the vehicle ID, the command name and any parameters encapsulated as a sub-object.
 
 JSON object keys and the command value will be underscored to match those used in the REST API.
 
 The protocol may be extended in the future to allow arrays of commands to be sent at once.
+
+The client will not "reply" to the server for each command.
 
 ## Examples
 
