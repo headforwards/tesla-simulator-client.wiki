@@ -29,11 +29,12 @@ This vehicle ID will be sent by the server in future commands, enabling the clie
     }
 }
 ```
-    "login"
 ### Response (200 for okay)
+```
 {
    "vehicle_id": "abc1234"
 }
+```
 
 ##Responding to Commands
 
