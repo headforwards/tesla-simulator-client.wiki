@@ -36,6 +36,21 @@ This vehicle ID will be sent by the server in future commands, enabling the clie
 }
 ```
 
+In future the client should be able to display multiple vehicles.  We would need a method of "unauthenticated" login to be able to get a list of vehicle id's for display, example shown below.
+
+### Request
+```
+{
+    "command": "list_vehicle_ids"
+}
+```
+### Response (200 for okay)
+```
+{
+   ["abc1234", "def5678", "ace1357", "bdf2468" ]
+}
+```
+
 ##Responding to Commands
 
 Each command from Server to Client will be sent as a JSON object, containing the vehicle ID, the command name and any parameters encapsulated as a sub-object.
